@@ -71,8 +71,8 @@ Name: byfs-terraform-webhosting
             "Effect": "Allow",
             "Action": "s3:*",
             "Resource": [
-                "arn:aws:s3:::daily*.ghilbut.com",
-                "arn:aws:s3:::s3.daily*.ghilbut.com"
+                "arn:aws:s3:::byfs-*.ghilbut.com",
+                "arn:aws:s3:::s3.byfs*.ghilbut.com"
             ]
         }
     ]
