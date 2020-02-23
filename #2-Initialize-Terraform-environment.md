@@ -59,3 +59,71 @@ Name: byfs-terraform-state
     ]
 }
 ```
+
+Name: byfs-terraform-webhosting
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": "s3:*",
+            "Resource": [
+                "arn:aws:s3:::daily*.ghilbut.com",
+                "arn:aws:s3:::s3.daily*.ghilbut.com"
+            ]
+        }
+    ]
+}
+```
+
+Name: byfs-terraform-iam
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "VisualEditor0",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GenerateCredentialReport",
+                "iam:GetAccountPasswordPolicy",
+                "iam:GetServiceLastAccessedDetailsWithEntities",
+                "iam:ListServerCertificates",
+                "iam:GenerateServiceLastAccessedDetails",
+                "iam:ListPoliciesGrantingServiceAccess",
+                "iam:GetServiceLastAccessedDetails",
+                "iam:ListVirtualMFADevices",
+                "iam:GetOrganizationsAccessReport",
+                "iam:SetSecurityTokenServicePreferences",
+                "iam:SimulateCustomPolicy",
+                "iam:CreateAccountAlias",
+                "iam:GetAccountAuthorizationDetails",
+                "iam:DeleteAccountAlias",
+                "iam:GetCredentialReport",
+                "iam:ListPolicies",
+                "iam:DeleteAccountPasswordPolicy",
+                "iam:ListSAMLProviders",
+                "iam:ListRoles",
+                "iam:GetContextKeysForCustomPolicy",
+                "iam:UpdateAccountPasswordPolicy",
+                "iam:ListOpenIDConnectProviders",
+                "iam:ListAccountAliases",
+                "iam:ListUsers",
+                "iam:ListGroups",
+                "iam:GetAccountSummary"
+            ],
+            "Resource": "*"
+        },
+        {
+            "Sid": "VisualEditor1",
+            "Effect": "Allow",
+            "Action": "iam:*",
+            "Resource": "arn:aws:iam::*:user/byfs/byfs-*"
+        }
+    ]
+}
+```
