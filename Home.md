@@ -13,7 +13,8 @@ build-your-first-service
   │   │   │   ├ main.tf
   │   │   │   ├ variables.tf
   │   │   │   ├ outputs.tf
-  │   │   │   ├ terraform.tfvars (local)
+  │   │   │   ├ terraform.tfvars
+  │   │   │   ├ local.tfvars
   │   │   │   └ development.tfvars
   │   │   └ production
   │   │       ├ terraform.tf
