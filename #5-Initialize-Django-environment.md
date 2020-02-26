@@ -26,6 +26,37 @@ Quit the server with CONTROL-C.
 
 ## MySQL on local environment with docker-compose
 
+**docker-compose.yml**
+
+```yaml
+version: '3.7'
+networks:
+  byfs:
+services:
+  mysql:
+    container_name: mysql
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD:-rootpw}
+      - MYSQL_DATABASE=${MYSQL_DATABASE:-byfs}
+      - MYSQL_USER=${MYSQL_USER:-byfs}
+      - MYSQL_PASSWORD=${MYSQL_PASSWORD:-byfspw}
+    image: mysql:5.7
+    networks:
+      - byfs
+    ports:
+      - 3306:3306
+    restart: always
+    volumes:
+      - ./db/mysql/data:/var/lib/mysql
+      - ./db/mysql/init:/docker-entrypoint-initdb.d
+```
+
+**bash**
+```bash
+$ docker-compose up -d
+$ docker-compose down
+```
 
 ## 
 
