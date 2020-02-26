@@ -111,6 +111,7 @@ http://localhost:8000/admin
     ├ byfs
     ├ ...
     └ apps
+        ├ __init__.py
         └ auth
             ├ __init__.py
             ├ admin.py
