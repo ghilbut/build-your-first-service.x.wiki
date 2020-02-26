@@ -27,21 +27,29 @@ Quit the server with CONTROL-C.
 ```dockerfile
 ARG PYTHON_VERSION=3.8
 
+################################################################
+##
+##  Build dependencies in separate container
+##
 
-# Build dependencies in separate container
 FROM python:3.8-alpine AS builder
 
 WORKDIR /app
 
 COPY Pipfile* ./
 
-RUN pip install --no-cache-dir pipenv \
+RUN apk add --no-cache build-base \
+ && pip install --no-cache-dir pipenv \
  && pipenv install --system --deploy --clear
 
+################################################################
+##
+##  Create the final container with the app
+##
 
-# Create the final container with the app
 FROM python:3.8-alpine
 
+EXPOSE 8000
 WORKDIR /app
 
 ENV USER=docker \
@@ -62,7 +70,12 @@ RUN addgroup --gid "${GID}" "${GROUP}" \
 
 USER ${USER}
 COPY --from=builder /usr/local/lib/python3.8/site-packages /usr/local/lib/python3.8/site-packages
+COPY --from=builder /usr/local/bin/uvicorn /usr/local/bin/uvicorn
 COPY --chown=${USER}:${GROUP} . .
+
+#RUN python manage.py collectstatic --noinput
+
+ENTRYPOINT ["uvicorn", "--host", "0", "byfs.asgi:application"]
 ```
 
 # Run Server
