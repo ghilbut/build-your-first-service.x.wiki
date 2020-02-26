@@ -73,8 +73,6 @@ COPY --from=builder /usr/local/lib/python3.8/site-packages /usr/local/lib/python
 COPY --from=builder /usr/local/bin/uvicorn /usr/local/bin/uvicorn
 COPY --chown=${USER}:${GROUP} . .
 
-#RUN python manage.py collectstatic --noinput
-
 ENTRYPOINT ["uvicorn", "--host", "0", "byfs.asgi:application"]
 ```
 
