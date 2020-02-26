@@ -117,9 +117,9 @@ http://localhost:8000/admin
             ├ admin.py
             ├ apps.py
             ├ forms.py
-            ├ models.py
             ├ migrations.py
             │   └ __init__.py
+            ├ models.py
             ├ tests.py
             └ views.py
 ```
