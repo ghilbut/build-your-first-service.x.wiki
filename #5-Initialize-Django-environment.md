@@ -77,6 +77,21 @@ DATABASES = {
         'CONN_MAX_AGE': 60,
     }
 }
+
+* **/bin/bash**
+```bash
+# install mysqlclient
+$ pipenv install mysqlclient~=1.4.6
+
+# database migration
+$ pipenv run ./manage.py makemigrations
+$ pipenv run ./manage.py migrate
+
+# setup superuser
+$ pipenv run ./manage.py createsuperuser
+
+# run server
+$ pipenv run ./manage.py runserver 0:8000
 ```
 
 
