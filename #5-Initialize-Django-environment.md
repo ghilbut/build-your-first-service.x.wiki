@@ -1,4 +1,6 @@
-# Initialize Django Project
+# Step 1
+
+## Initialize Django Project
 
 ```bash
 $ mkdir django
@@ -22,7 +24,33 @@ Quit the server with CONTROL-C.
 
 ```
 
-# Builde Docker Image
+## MySQL on local environment with docker-compose
+
+
+## 
+
+
+# Step 2
+
+## RDS for Development stage
+
+## Separate Local stage and Development stage
+
+```
+<from>
+settings.py
+
+<to>
+settings
+  ├ __init__.py
+  ├ local.py
+  └ develop.py
+```
+
+
+# Step 3
+
+## Builde Docker Image
 
 ```dockerfile
 ARG PYTHON_VERSION=3.8
@@ -76,9 +104,11 @@ COPY --chown=${USER}:${GROUP} . .
 ENTRYPOINT ["uvicorn", "--host", "0", "byfs.asgi:application"]
 ```
 
-# Run Server
+# Step ?
+
+## Run Server
 
 ```bash
 $ docker build -t byfs .
-$ docker run -p 8000:8000 byfs python ./manage.py runserver 0:8000
+$ docker run -p 8000:8000 -it --rm byfs
 ```
