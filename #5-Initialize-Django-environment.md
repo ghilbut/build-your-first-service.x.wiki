@@ -64,7 +64,7 @@ ARG PYTHON_VERSION=3.8
 
 ################################################################
 ##
-##  Build dependencies in separate container
+##  Build dependencies
 ##
 
 FROM python:3.8-alpine AS builder
@@ -79,7 +79,7 @@ RUN apk add --no-cache build-base \
 
 ################################################################
 ##
-##  Create the final container with the app
+##  Create the runtime container
 ##
 
 FROM python:3.8-alpine
