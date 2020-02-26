@@ -46,6 +46,7 @@ services:
       - byfs
     ports:
       - 3306:3306
+      - 33060:33060
     restart: always
     volumes:
       - ./db/mysql/data:/var/lib/mysql
