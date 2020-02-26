@@ -50,7 +50,14 @@ settings
 
 # Step 3
 
-## Builde Docker Image
+## Install Uvicorn on pipenv environment
+
+```bash
+$ pipenv install uvicorn~=0.11.3
+$ pipenv run uvicorn --host 0 byfs.asgi:application
+```
+
+## Build Docker Image
 
 ```dockerfile
 ARG PYTHON_VERSION=3.8
