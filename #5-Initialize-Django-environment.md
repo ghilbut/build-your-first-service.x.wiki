@@ -2,6 +2,7 @@
 
 ## Initialize Django Project
 
+* **/bin/bash**
 ```bash
 $ mkdir django
 $ cd django
@@ -26,8 +27,7 @@ Quit the server with CONTROL-C.
 
 ## MySQL on local environment with docker-compose
 
-**docker-compose.yml**
-
+* **docker-compose.yml**
 ```yaml
 version: '3.7'
 networks:
@@ -53,9 +53,11 @@ services:
       - ./db/mysql/init:/docker-entrypoint-initdb.d
 ```
 
-**bash**
+* **/bin/bash**
 ```bash
+# Run MySQL
 $ docker-compose up -d
+# Stop MySQL
 $ docker-compose down
 ```
 
