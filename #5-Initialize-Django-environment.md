@@ -112,14 +112,28 @@ http://localhost:8000/admin
     ├ ...
     └ apps
         ├ __init__.py
-        └ auth
+        └ authex
             ├ __init__.py
             ├ admin.py
             ├ apps.py
             ├ forms.py
             ├ models.py
+            ├ migrations.py
+            │   └ __init__.py
             ├ tests.py
             └ views.py
+```
+
+* **byfs/settings.py**
+```python
+INSTALLED_APPS = [
+    ...,
+    'apps.auth',
+]
+
+...
+
+AUTH_USER_MODEL = 'apps.auth.User'
 ```
 
 # Step 3
