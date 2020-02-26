@@ -128,12 +128,12 @@ http://localhost:8000/admin
 ```python
 INSTALLED_APPS = [
     ...,
-    'apps.auth',
+    'apps.authex',
 ]
 
 ...
 
-AUTH_USER_MODEL = 'apps.auth.User'
+AUTH_USER_MODEL = 'authex.User'
 ```
 
 # Step 3
