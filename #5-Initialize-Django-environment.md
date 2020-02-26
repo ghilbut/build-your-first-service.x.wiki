@@ -57,6 +57,7 @@ services:
 ```bash
 # Run MySQL
 $ docker-compose up -d
+
 # Stop MySQL
 $ docker-compose down
 ```
