@@ -77,6 +77,7 @@ DATABASES = {
         'CONN_MAX_AGE': 60,
     }
 }
+```
 
 * **/bin/bash**
 ```bash
