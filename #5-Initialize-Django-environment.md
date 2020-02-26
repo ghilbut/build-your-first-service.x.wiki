@@ -25,6 +25,8 @@ Quit the server with CONTROL-C.
 
 ```
 
+http://localhost:8000
+
 ## MySQL on local environment with docker-compose
 
 * **docker-compose.yml**
@@ -95,6 +97,7 @@ $ pipenv run ./manage.py createsuperuser
 $ pipenv run ./manage.py runserver 0:8000
 ```
 
+http://localhost:8000/admin
 
 # Step 2
 
