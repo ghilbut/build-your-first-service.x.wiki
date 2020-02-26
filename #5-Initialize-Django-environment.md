@@ -1,3 +1,5 @@
+**Add .gitignore for python environment**
+
 # Step 1
 
 ## Initialize Django Project
