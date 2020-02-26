@@ -64,6 +64,7 @@ $ docker-compose down
 
 ## Change settings.py to use MySQL
 
+* **byfs/settings.py**
 ```python
 DATABASES = {
     'default': {
