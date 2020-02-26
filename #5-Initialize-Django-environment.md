@@ -101,7 +101,27 @@ $ pipenv run ./manage.py runserver 0:8000
 
 http://localhost:8000/admin
 
-# Step 2
+# step 2
+
+## Change User Model
+
+```text
+./django
+    │
+    ├ byfs
+    ├ ...
+    └ apps
+        └ auth
+            ├ __init__.py
+            ├ admin.py
+            ├ apps.py
+            ├ forms.py
+            ├ models.py
+            ├ tests.py
+            └ views.py
+```
+
+# Step 3
 
 ## RDS for Development stage
 
