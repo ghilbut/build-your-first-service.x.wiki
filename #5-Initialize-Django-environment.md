@@ -1,3 +1,5 @@
+# Initialize Django Project
+
 ```bash
 $ mkdir django
 $ cd django
@@ -18,5 +20,54 @@ Django version 3.0.3, using settings 'byfs.settings'
 Starting development server at http://0:8000/
 Quit the server with CONTROL-C.
 
-$ rm db.sqlite3
+```
+
+# Builde Docker Image
+
+```dockerfile
+ARG PYTHON_VERSION=3.8
+
+
+# Build dependencies in separate container
+FROM python:3.8-alpine AS builder
+
+WORKDIR /app
+
+COPY Pipfile* ./
+
+RUN pip install --no-cache-dir pipenv \
+ && pipenv install --system --deploy --clear
+
+
+# Create the final container with the app
+FROM python:3.8-alpine
+
+WORKDIR /app
+
+ENV USER=docker \
+    GROUP=docker \
+    UID=20000 \
+    GID=20000 \
+    HOME=/app \
+    PYTHONUNBUFFERED=1
+
+RUN addgroup --gid "${GID}" "${GROUP}" \
+ && adduser --disabled-password \
+            --gecos "" \
+            --home "$(pwd)" \
+            --ingroup "${GROUP}" \
+            --no-create-home \
+            --uid "${UID}" \
+            "${USER}"
+
+USER ${USER}
+COPY --from=builder /usr/local/lib/python3.8/site-packages /usr/local/lib/python3.8/site-packages
+COPY --chown=${USER}:${GROUP} . .
+```
+
+# Run Server
+
+```bash
+$ docker build -t byfs .
+$ docker run -p 8000:8000 byfs python ./manage.py runserver 0:8000
 ```
